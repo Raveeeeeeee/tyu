@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bundle Protection Pack - Minecraft Bedrock</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .section h3 {
+            color: #2d3748;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+        .section p, .section li {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .section ul {
+            margin-left: 30px;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        .warning {
+            background: #fed7d7;
+            border-left: 4px solid #f56565;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .info {
+            background: #bee3f8;
+            border-left: 4px solid #4299e1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #c6f6d5;
+            border-left: 4px solid #48bb78;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #5a67d8;
+        }
+        .download-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #edf2f7;
+            color: #2d3748;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ Bundle Protection Pack</h1>
+            <p>Prevent Bundle Duplication Glitches in Minecraft Bedrock</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>📋 What This Pack Does</h2>
+                <p>This behavior pack prevents players from placing <strong>bundles</strong> into containers like chests, hoppers, dispensers, and other storage blocks. This significantly reduces the risk of bundle duplication glitches that use hoppers and pistons.</p>
+                
+                <div class="warning">
+                    <strong>⚠️ Glitch Prevention:</strong> This pack targets the hopper + piston bundle duplication exploit working in Bedrock 1.21+. While it provides strong protection, the Bedrock Script API has some limitations (see below).
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔍 How It Works</h2>
+                <p>The pack uses multiple protection layers:</p>
+                <ul>
+                    <li><strong>Direct Placement Block:</strong> Cancels bundle placement when right-clicking containers</li>
+                    <li><strong>Active Container Monitoring:</strong> Tracks containers players interact with and removes bundles every game tick (~50ms)</li>
+                    <li><strong>Minecart Protection:</strong> Continuously monitors nearby minecart containers</li>
+                </ul>
+                
+                <div class="info">
+                    <strong>ℹ️ Technical Note:</strong> Due to Minecraft Bedrock Script API limitations, the pack cannot prevent inventory transfers before they happen. Instead, it detects and removes bundles from containers every game tick (~50ms). Containers remain under monitoring as long as players are within 8 blocks, automatically extending protection for the entire interaction session.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🎯 Protected Containers</h2>
+                <p>Bundles cannot be placed in the following containers:</p>
+                <ul>
+                    <li>Chests (regular and trapped)</li>
+                    <li>Hoppers</li>
+                    <li>Dispensers and Droppers</li>
+                    <li>Furnaces (regular, blast, smoker)</li>
+                    <li>Barrels</li>
+                    <li>Shulker Boxes</li>
+                    <li>Ender Chests</li>
+                    <li>Brewing Stands</li>
+                    <li>Minecart Chests and Hoppers</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>📥 Installation Instructions</h2>
+                
+                <h3>Method 1: Download Files (Recommended)</h3>
+                <ol>
+                    <li>Download the <code>bundle-protection-bp</code> folder from this Replit project</li>
+                    <li>Zip the entire <code>bundle-protection-bp</code> folder</li>
+                    <li>Rename the zip file extension from <code>.zip</code> to <code>.mcpack</code></li>
+                    <li>Double-click the <code>.mcpack</code> file to import it into Minecraft</li>
+                    <li>Create a new world or edit an existing world</li>
+                    <li>Go to Behavior Packs and activate "Bundle Protection Pack"</li>
+                    <li>Start playing with protection enabled!</li>
+                </ol>
+
+                <h3>Method 2: Manual Installation</h3>
+                <ol>
+                    <li>Download the <code>bundle-protection-bp</code> folder</li>
+                    <li>Navigate to your Minecraft behavior packs folder:</li>
+                </ol>
+                
+                <div class="code-block">
+                    Windows: %localappdata%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang\behavior_packs\
+                    <br>
+                    Android: /storage/emulated/0/games/com.mojang/behavior_packs/
+                    <br>
+                    iOS: Apps/com.mojang/behavior_packs/
+                </div>
+                
+                <ol start="3">
+                    <li>Copy the <code>bundle-protection-bp</code> folder into the behavior_packs directory</li>
+                    <li>Restart Minecraft if it's already running</li>
+                    <li>Create/edit a world and add the behavior pack</li>
+                </ol>
+            </div>
+
+            <div class="section">
+                <h2>⚙️ Technical Details</h2>
+                <table>
+                    <tr>
+                        <th>Property</th>
+                        <th>Value</th>
+                    </tr>
+                    <tr>
+                        <td>Pack Version</td>
+                        <td>1.0.0</td>
+                    </tr>
+                    <tr>
+                        <td>Format Version</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Minimum Minecraft Version</td>
+                        <td>1.20.10+</td>
+                    </tr>
+                    <tr>
+                        <td>Script API Version</td>
+                        <td>@minecraft/server 1.14.0-beta</td>
+                    </tr>
+                    <tr>
+                        <td>Platforms</td>
+                        <td>Windows, Android, iOS, Xbox, PlayStation, Nintendo Switch</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section">
+                <h2>⚡ Performance & Impact</h2>
+                <p>The pack is designed to be lightweight and efficient:</p>
+                <ul>
+                    <li>Only monitors containers that players have recently interacted with</li>
+                    <li>Automatically refreshes tracking while players remain within 8 blocks</li>
+                    <li>Stops monitoring containers 60 seconds after players move away</li>
+                    <li>Searches for minecarts only within 6 blocks of players</li>
+                    <li>Minimal performance impact on servers and clients</li>
+                </ul>
+                
+                <div class="info">
+                    <strong>ℹ️ Player Feedback:</strong> When bundles are detected and removed from containers, players see: "Bundle Protection: Bundle removed from container to prevent duplication exploits!"
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>✅ Testing the Pack</h2>
+                <ol>
+                    <li>Create a new creative or survival world with the pack enabled</li>
+                    <li>Get or craft a bundle item</li>
+                    <li>Try to place the bundle in a chest, hopper, or other container</li>
+                    <li>You should see the protection message and the bundle should not enter the container</li>
+                </ol>
+                
+                <div class="success">
+                    <strong>✓ Success:</strong> If you see the red warning message when trying to place a bundle in a container, the pack is working correctly!
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>❓ FAQ</h2>
+                <h3>Will this work on servers/realms?</h3>
+                <p>Yes! This pack works on all Bedrock platforms including dedicated servers and Realms. Just upload it to your realm or server behavior packs.</p>
+                
+                <h3>Can players still use bundles normally?</h3>
+                <p>Yes! Players can still use bundles to store and carry items. They just can't place them inside containers where duplication glitches occur.</p>
+                
+                <h3>Does this require experimental features?</h3>
+                <p>Yes, you need to enable "Beta APIs" in your world settings for the Script API to work.</p>
+                
+                <h3>Will this affect performance?</h3>
+                <p>No, the performance impact is minimal. The script only runs when players interact with containers.</p>
+            </div>
+
+            <div class="section">
+                <h2>📁 File Structure</h2>
+                <div class="code-block">
+bundle-protection-bp/
+├── manifest.json          (Pack configuration and metadata)
+└── scripts/
+    └── main.js           (Bundle protection logic)
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🛠️ Support & Troubleshooting</h2>
+                <p>If the pack isn't working:</p>
+                <ul>
+                    <li>Make sure you're on Minecraft Bedrock 1.20.10 or newer</li>
+                    <li>Enable "Beta APIs" in world settings</li>
+                    <li>Check that the pack is active in the world's behavior pack list</li>
+                    <li>Restart Minecraft after installing the pack</li>
+                    <li>Verify the folder structure matches exactly as shown above</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
